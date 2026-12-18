@@ -1,0 +1,4 @@
+mcp_servers:
+  iphone_harness:
+    command: /path/to/iphone-harness/.venv/bin/iphone-harness
+    args: [mcp]

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Full offline test suite plus lint. Override worker count with: PYTEST_WORKERS=4 ./bin/check
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -n "${PYTEST_WORKERS:-auto}" -q -p no:cacheprovider
+.venv/bin/ruff check --select F,B,RUF100 src tests .github
